@@ -1,3 +1,6 @@
+# UX Design System Architecture:
+- OOUX (Object Oriented UX): 
+
 ### 60/30/10 Color rules | Surface(BlankSpace)/Primary/Secondary (Non material):
 Surface (Blank/White/Neutral/bg) should should contain 60%
 Primary Color Should Be 30% of total usages per page

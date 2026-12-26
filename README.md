@@ -4,7 +4,7 @@ Theory and Workflow for the day to day front-end design. Also https://material.i
 
 ### Typography:
 Differne important aspects
-> Golden Ration : 1.62 // difference between font-size lavel
+> Golden Ration : 1.62 // difference between font-size lavels.
 
 > Font Sizing: Use rounded values and keep those with 8 or 4 scale. Like if h1 = 68.024448px (16*1.62*1.62.1.62) , where base is 16px., make it 64px or 68px
 

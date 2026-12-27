@@ -69,9 +69,23 @@ Generate five ultra-concise files:
 ### Step 4: Generating `design-slice.prompt.md` (executor prompt file) and `handoff.prompt.md` (task tracker prompt file)
 
 ```md
-Read AGENTS.md and SKILLS.md. Create two reusable prompt templates:
-1. design-slice.prompt.md: A prompt instructing an agent to read activeContext.md and systemPatterns.md, execute the current slice from todo.md, and verify all edge states.
-2. handoff.prompt.md: A prompt instructing an agent to summarize what was just built, check off items in todo.md, log the work in progress.md, and rewrite activeContext.md for the next slice.
+Read AGENTS.md and SKILLS.md. Create two concise, token-efficient reusable prompt files in our prompts folder: design-slice.prompt.md and handoff.prompt.md.
+
+1. design-slice.prompt.md
+
+Write a prompt instructing the agent to execute one vertical UX slice on Penpot using this exact sequence:
+• Context Loading: Read AGENTS.md, activeContext.md, and systemPatterns.md. Read ONLY the current active slice section in todo.md. Do NOT read the full MANIFEST.md unless a needed Component or Page UUID is missing from activeContext.md.
+• Plan Mode (Stop for Approval): List the exact Penpot frames, reusable Component IDs, X/Y coordinates, auto-layout rules (systemPatterns.md), and required edge states (SKILLS.md) for this slice. Pause and ask for user approval before executing any MCP write calls.
+• Code Mode (Execute): Verify the target Penpot File ID first so the wrong tab is never edited. Build the slice via Penpot MCP using existing Component IDs instead of redrawing elements. End by listing all newly created Penpot UUIDs and their X/Y coordinates.
+
+2. handoff.prompt.md
+
+Write a prompt instructing the agent to wrap up the session in Code Mode using this exact sequence:
+• Update Tracking: Check off completed tasks in todo.md and append a single-row summary to progress.md.
+• Append MANIFEST.md: Add any newly created Penpot File, Page, Component, or Screen Board UUIDs (along with canvas X/Y coordinates and status) to the matching tables in MANIFEST.md.
+• Overwrite activeContext.md (Under 30 Lines): Completely replace activeContext.md with ONLY the next slice's goal from todo.md, the target Penpot File/Page UUID, the updated X/Y canvas cursor, and the 2–4 specific Component/Board UUIDs copied from MANIFEST.md needed for the next session.
+• GitHub Sync: Run git add . && git commit -m "chore(ux): complete [Slice Name]" && git push origin main in the terminal and confirm the push succeeded.
+Keep both generated .prompt.md files under 45 lines each so they load cheaply into context.
 ```
 
 ### Final Execution:
